@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The He–Tang inequality for hyperbolic densities"
+  description: >-
+    For two simply connected subdomains of a hyperbolic plane domain H,
+    the sum of the Poincaré densities of H and the component of their
+    intersection at a common point is bounded above by the sum of the
+    Poincaré densities of the two subdomains at that point.
+  authors: ["Quanyu Tang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Quanyu Tang"]
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30F45", "30C85"]
+
+sources:
+  - title: "The He–Tang Inequality for Hyperbolic Densities"
+    type: "unpublished manuscript"
+    location: "The ambient-domain inequality, equation (22)"
+    relationship: "formalizes"
+  - title: "On Fuchs's additive intersection problem for the hyperbolic metric"
+    authors: ["Yixin He", "Quanyu Tang"]
+    id: "https://arxiv.org/abs/2603.16676v1"
+    type: "paper"
+    location: "Conjecture 6.1"
+    relationship: "background"
+  - title: "Analytic Capacity and the Subadditivity Problem"
+    authors: ["E. P. Smith"]
+    id: "https://hdl.handle.net/1842/16312"
+    type: "PhD thesis, University of Edinburgh, 1974"
+    location: "Chapter V, §18, Theorems 18.4–18.5"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/will1491/RiemannDynamics/commit/b3fa37cc0f18a23ea66b654ea3f73eb472129010"
+    relationship: "builds-on"
+    note: "The disk-cover uniformization, planar topology, and harmonic reflection use adapted Lean proofs from this project."
+  - id: "https://github.com/will1491/RMT4/commit/7e092cd5e347a1ee01afb165dd6ab043082e0f4d"
+    relationship: "builds-on"
+    note: "The adapted Riemann mapping theorem supplies the analytic part of the planar complement criterion."
+  - id: "https://github.com/openai/math/commit/adc7f1241b42e322a6451854ab7e4b4c146bf78a"
+    relationship: "builds-on"
+    note: "The analytic-capacity comparison uses the adapted Koebe derivative distortion proof."
+
+status:
+  scope: >-
+    The main theorem covers a general hyperbolic plane ambient domain. The
+    unit disk and analytic-capacity reductions, covering-based density formula,
+    and capacity comparison for continua containing a common closed unit disk
+    support the main theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Codex"]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "The author supplied the informal manuscript, and Codex developed and checked the Lean proof."
+  notes: "The project follows the manuscript's reduction through analytic capacity and proves the required capacity comparison by comparing disk growth increments."
+
+fidelity:
+  divergences: >-
+    The main theorem uses the manuscript's density normalization. The
+    infinitesimal Kobayashi definition is identified in Lean with the density
+    computed from a pointed disk covering.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Codex checked the formal statement and normalization against the supplied manuscript."
+
+alignment:
+  namespace: "HeTang"
+  statements:
+    - source: "The ambient-domain inequality, equation (22) of The He–Tang Inequality for Hyperbolic Densities"
+      lean: "HeTang.ambient_additive"
+      module: "Solution.lean"
+      status: "proved"
+      note: "The intersection component and the four densities in the manuscript occur in the formal inequality."
+
+acknowledgements: "Mathlib, Will (Ziang) Li and the RiemannDynamics project, Vincent Beffara and RMT4, and OpenAI Math."
