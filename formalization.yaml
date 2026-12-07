@@ -20,9 +20,11 @@ classification:
   msc2020: ["30F45", "30C85"]
 
 sources:
-  - title: "The He–Tang Inequality for Hyperbolic Densities"
-    type: "unpublished manuscript"
-    location: "The ambient-domain inequality, equation (22)"
+  - title: "An additive inequality for the hyperbolic metric"
+    authors: ["Quanyu Tang"]
+    id: "https://hexagonmath.org/2612.00715v1"
+    type: "preprint"
+    location: "Section 1, main theorem (thm:main)"
     relationship: "formalizes"
   - title: "On Fuchs's additive intersection problem for the hyperbolic metric"
     authors: ["Yixin He", "Quanyu Tang"]
@@ -64,7 +66,7 @@ automation:
       models: ["Codex"]
       framework: "Lean 4 and Mathlib"
       tool_setup: "The author supplied the informal manuscript, and Codex developed and checked the Lean proof."
-  notes: "The project follows the manuscript's reduction through analytic capacity and proves the required capacity comparison by comparing disk growth increments."
+  notes: "The project follows the supplied manuscript's reduction through analytic capacity and proves the required capacity comparison by comparing disk growth increments."
 
 fidelity:
   divergences: >-
@@ -80,7 +82,7 @@ review:
 alignment:
   namespace: "HeTang"
   statements:
-    - source: "The ambient-domain inequality, equation (22) of The He–Tang Inequality for Hyperbolic Densities"
+    - source: "Main theorem (thm:main) of An additive inequality for the hyperbolic metric"
       lean: "HeTang.ambient_additive"
       module: "Solution.lean"
       status: "proved"

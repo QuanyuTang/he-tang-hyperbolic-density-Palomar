@@ -4,6 +4,13 @@
 
 Codex developed the Lean 4 formalization from the original informal proof.
 
+The companion preprint is available on Hexagon.
+[An additive inequality for the hyperbolic metric, 2612.00715v1](https://hexagonmath.org/2612.00715v1)
+
+Palomar registered the formalization at commit
+`e424e28cd5b8965eaab7105ab12065916f6c72bf`.
+[PALOMAR-2026-12-07-000063 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000063&version=1)
+
 Let $H\subset\mathbb C$ be a hyperbolic domain and let $D_1,D_2\subset H$
 be simply connected domains. For $z\in D_1\cap D_2$, let $U$ be the
 component of $D_1\cap D_2$ containing $z$. Then
@@ -20,7 +27,7 @@ covering, as in the manuscript.
 Taking $H=D_1\cup D_2$ when that union is hyperbolic gives Conjecture 6.1 of
 He and Tang. [On Fuchs's additive intersection problem for the hyperbolic metric](https://arxiv.org/abs/2603.16676v1)
 
-The proof lifts the two subdomains through the same disk covering of $H$.
+The Lean proof lifts the two subdomains through the same disk covering of $H$.
 It then uses inversion to reduce the disk inequality to a comparison of
 analytic capacity. The development proves the case of Smith's inequality
 for continua containing a common closed unit disk by compact approximation
